@@ -1,0 +1,33 @@
+1. Display Minimum Salary, Maximum Salary and Average Salary with 3 sepearate columns
+
+Use Products;
+
+CREATE TABLE Employee (
+    EmpID INT PRIMARY KEY AUTO_INCREMENT,
+    EmpName VARCHAR(100) NOT NULL,
+    Salary DECIMAL(10,2) CHECK (Salary > 0),
+    Department VARCHAR(50)
+);
+
+INSERT INTO Employee (EmpName, Salary, Department) VALUES
+('Bala', 25000, 'HR'),
+('Bhuvana', 30000, 'Finance'),
+('Arun', 18000, 'IT'),
+('Baskar', 22000, 'Sales'),
+('Divya', 27000, 'IT');
+
+SELECT * FROM Employee
+WHERE EmpName LIKE 'B%' AND Salary > 20000;
+
+SELECT 
+    MIN(Salary) AS Min_Salary,
+    MAX(Salary) AS Max_Salary,
+    AVG(Salary) AS Avg_Salary
+FROM Employee;
+
+2. Take a String like "GOOD MORNING" display only "GOOD", length of "MORNING". Join a word "afternoon" with "GOOD" which should be taken from "GOOD MORNING" and display result in all CAPS.
+
+SELECT 
+    SUBSTRING('GOOD MORNING', 1, 4) AS First_Word,
+    LENGTH(SUBSTRING('GOOD MORNING', 6)) AS Length_of_Morning,
+    UPPER(CONCAT(SUBSTRING('GOOD MORNING', 1, 4), ' afternoon')) AS Result;
